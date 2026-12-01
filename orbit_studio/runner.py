@@ -40,9 +40,14 @@ def find_inputs_and_output(args: List[str]) -> Tuple[List[str], str]:
     i = 1
     while i < len(args):
         arg = args[i]
-        if arg == "-i" and i + 1 < len(args):
-            inputs.append(args[i + 1])
-            i += 2
+        if arg == "-i":
+            # Only consume next arg if it exists AND is not another flag;
+            # otherwise skip -i (e.g. -i at end or -i followed by another flag)
+            if i + 1 < len(args) and not args[i + 1].startswith("-"):
+                inputs.append(args[i + 1])
+                i += 2
+            else:
+                i += 1
         elif arg.startswith("-") and arg != "-i":
             # Skip other flags, don't consume next arg
             i += 1
