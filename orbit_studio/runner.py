@@ -41,12 +41,14 @@ def find_inputs_and_output(args: List[str]) -> Tuple[List[str], str]:
     while i < len(args):
         arg = args[i]
         if arg == "-i":
-            # Only consume next arg if it exists AND is not another flag;
-            # otherwise skip -i (e.g. -i at end or -i followed by another flag)
+            # -i must be followed by a non-flag value to be consumed as an input.
+            # If -i is at the end of the list or followed by another flag, skip it.
             if i + 1 < len(args) and not args[i + 1].startswith("-"):
                 inputs.append(args[i + 1])
                 i += 2
             else:
+                # -i with no following value (e.g. -i at end, -i -y, etc.)
+                # Skip -i; the following arg(s) will be handled normally
                 i += 1
         elif arg.startswith("-") and arg != "-i":
             # Skip other flags, don't consume next arg
@@ -58,7 +60,7 @@ def find_inputs_and_output(args: List[str]) -> Tuple[List[str], str]:
             i += 1
 
     if output is None:
-        # Fallback: if no non-flag arg found, use last element
+        # Fallback: if no non-flag arg found, use empty string
         output = ""
 
     return inputs, output  # type: ignore[return-value]
