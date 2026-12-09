@@ -88,3 +88,10 @@ class TestFindSingleInputAndOutput:
         inp, output = find_single_input_and_output(args)
         assert inp == "only.mp4"
         assert output == "output.mp4"
+
+    def test_i_at_end(self):
+        """When -i is at the end of args with no following value, skip -i."""
+        args = ["ffmpeg", "-i"]
+        inputs, output = find_inputs_and_output(args)
+        assert inputs == []
+        assert output == ""
