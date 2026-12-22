@@ -95,3 +95,10 @@ class TestFindSingleInputAndOutput:
         inputs, output = find_inputs_and_output(args)
         assert inputs == []
         assert output == ""
+
+    def test_single_i_at_end(self):
+        """When -i is at the end of args with no following value, returns None for input."""
+        args = ["ffmpeg", "-i"]
+        inp, output = find_single_input_and_output(args)
+        assert inp is None
+        assert output == ""
